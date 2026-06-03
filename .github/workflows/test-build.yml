@@ -1,0 +1,53 @@
+name: Validate Nuxt Build
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+
+    env:
+      NITRO_PRESET: github_pages
+      NUXT_APP_BASE_URL: /carbon-dashboard/
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Run Nuxt typecheck
+        run: pnpm run typecheck
+
+      - name: Generate static site
+        run: NODE_ENV=production pnpm run generate
+
+      - name: Check build artifacts
+        run: |
+          if [ ! -d ".output/public" ]; then
+            echo "Build failed: .output/public directory not created"
+            exit 1
+          fi
+          if [ ! -f ".output/public/index.html" ]; then
+            echo "Build failed: index.html not found in .output/public"
+            exit 1
+          fi
+          echo "Build successful! Generated files:"
+          ls -la .output/public/

@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "organisation": "Research Group",
+    "reportingPeriod": "2026 Q2",
+    "currency": "AUD",
+    "methodology": "Skeleton factors for dashboard prototyping only. Replace with your approved factors."
+  },
+  "targets": {
+    "baselineKgCO2e": 80000,
+    "targetKgCO2e": 52000,
+    "targetYear": 2030
+  },
+  "travel": {
+    "title": "Travel",
+    "description": "Flights, ground transport, accommodation, and field work travel.",
+    "icon": "i-lucide-plane",
+    "records": [
+      {
+        "id": "travel-domestic-flights",
+        "label": "Domestic flights",
+        "period": "2026 Q2",
+        "amount": 42000,
+        "unit": "passenger-km",
+        "emissionFactorKgCO2e": 0.133,
+        "source": "Replace with DEFRA, Climate Active, or internal factor",
+        "tags": ["scope-3", "air"]
+      },
+      {
+        "id": "travel-rail",
+        "label": "Rail and metro",
+        "period": "2026 Q2",
+        "amount": 2800,
+        "unit": "passenger-km",
+        "emissionFactorKgCO2e": 0.006,
+        "tags": ["scope-3", "ground"]
+      },
+      {
+        "id": "travel-accommodation",
+        "label": "Accommodation",
+        "period": "2026 Q2",
+        "amount": 34,
+        "unit": "night",
+        "emissionFactorKgCO2e": 15.4,
+        "tags": ["scope-3", "hotel"]
+      }
+    ]
+  },
+  "nciSuUsage": {
+    "title": "NCI SU usage",
+    "description": "National Computational Infrastructure Service Unit consumption mapped to an electricity or facility emissions factor.",
+    "icon": "i-lucide-server",
+    "records": [
+      {
+        "id": "nci-gadi-normal",
+        "label": "Gadi normal queue",
+        "period": "2026 Q2",
+        "amount": 1250000,
+        "unit": "SU",
+        "emissionFactorKgCO2e": 0.000018,
+        "source": "Placeholder: replace with NCI/project-specific SU to energy factor",
+        "notes": "Keep raw SU data here, or split by project, queue, model run, or allocation code.",
+        "tags": ["scope-3", "hpc", "nci"]
+      },
+      {
+        "id": "nci-gadi-gpu",
+        "label": "Gadi GPU queue",
+        "period": "2026 Q2",
+        "amount": 180000,
+        "unit": "SU",
+        "emissionFactorKgCO2e": 0.000044,
+        "source": "Placeholder: replace with measured or agreed GPU SU factor",
+        "tags": ["scope-3", "hpc", "gpu"]
+      }
+    ]
+  },
+  "energy": {
+    "title": "Facilities energy",
+    "description": "Office, lab, and storage electricity or gas consumption.",
+    "icon": "i-lucide-zap",
+    "records": [
+      {
+        "id": "office-electricity",
+        "label": "Office electricity",
+        "period": "2026 Q2",
+        "amount": 9200,
+        "unit": "kWh",
+        "emissionFactorKgCO2e": 0.62,
+        "source": "Placeholder grid factor",
+        "tags": ["scope-2", "electricity"]
+      }
+    ]
+  },
+  "cloudAndCompute": {
+    "title": "Cloud and local compute",
+    "description": "Cloud workloads, storage, local servers, and data transfer.",
+    "icon": "i-lucide-cloud",
+    "records": [
+      {
+        "id": "cloud-storage",
+        "label": "Cloud storage",
+        "period": "2026 Q2",
+        "amount": 14.5,
+        "unit": "MWh",
+        "emissionFactorKgCO2e": 120,
+        "source": "Placeholder provider carbon report",
+        "tags": ["scope-3", "cloud"]
+      }
+    ]
+  },
+  "procurement": {
+    "title": "Procurement",
+    "description": "Purchased equipment, services, consumables, and software subscriptions.",
+    "icon": "i-lucide-package",
+    "records": [
+      {
+        "id": "equipment-spend",
+        "label": "IT and lab equipment",
+        "period": "2026 Q2",
+        "amount": 18500,
+        "unit": "AUD",
+        "emissionFactorKgCO2e": 0.42,
+        "source": "Placeholder spend factor",
+        "tags": ["scope-3", "purchased-goods"]
+      }
+    ]
+  },
+  "wasteAndWater": {
+    "title": "Waste and water",
+    "description": "Waste streams, water use, recycling, and landfill.",
+    "icon": "i-lucide-recycle",
+    "records": [
+      {
+        "id": "general-waste",
+        "label": "General waste",
+        "period": "2026 Q2",
+        "amount": 260,
+        "unit": "kg",
+        "emissionFactorKgCO2e": 0.58,
+        "source": "Placeholder waste factor",
+        "tags": ["scope-3", "waste"]
+      }
+    ]
+  }
+}

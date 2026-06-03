@@ -8,9 +8,6 @@ export default defineNuxtConfig({
     enabled: true
   },
   css: ['~/assets/css/main.css'],
-  app: {
-    baseURL: process.env.NUXT_APP_BASE_URL ?? (process.env.NODE_ENV === 'production' ? '/carbon-dashboard/' : '/')
-  },
   routeRules: {
     '/api/**': {
       cors: true

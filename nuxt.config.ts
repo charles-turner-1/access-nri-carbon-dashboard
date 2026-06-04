@@ -1,3 +1,9 @@
+declare const process: {
+  env: {
+    NODE_ENV?: string
+  }
+}
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -6,6 +12,11 @@ export default defineNuxtConfig({
   ],
   devtools: {
     enabled: true
+  },
+  app: {
+    baseURL: process.env.NODE_ENV === 'production'
+      ? '/access-nri-carbon-dashboard/'
+      : '/'
   },
   css: ['~/assets/css/main.css'],
   routeRules: {

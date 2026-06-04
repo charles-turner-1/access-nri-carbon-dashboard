@@ -23,7 +23,6 @@ jobs:
 
     env:
       NITRO_PRESET: github_pages
-      NUXT_APP_BASE_URL: /carbon-dashboard/
 
     steps:
       - name: Checkout
@@ -46,6 +45,25 @@ jobs:
 
       - name: Generate static site
         run: NODE_ENV=production npm run generate
+
+      - name: Check build artifacts
+        run: |
+          if [ ! -d ".output/public" ]; then
+            echo "Build failed: .output/public directory not created"
+            exit 1
+          fi
+          if [ ! -f ".output/public/index.html" ]; then
+            echo "Build failed: index.html not found in .output/public"
+            exit 1
+          fi
+          if ! find ".output/public/_nuxt" -name "*.css" -print -quit | grep -q .; then
+            echo "Build failed: no CSS asset emitted in .output/public/_nuxt"
+            exit 1
+          fi
+          if ! grep -q 'href="/access-nri-carbon-dashboard/_nuxt/.*\.css"' ".output/public/index.html"; then
+            echo "Build failed: index.html does not reference CSS with the GitHub Pages base path"
+            exit 1
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
